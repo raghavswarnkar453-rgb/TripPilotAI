@@ -8,6 +8,7 @@ import { ItineraryView } from "@/components/ItineraryView";
 import { MapPanel } from "@/components/MapPanel";
 import { BudgetView } from "@/components/BudgetView";
 import { WeatherView } from "@/components/WeatherView";
+import { BookingsView } from "@/components/BookingsView";
 import { SaveTripButton } from "@/components/SaveTripButton";
 
 const TABS = [
@@ -15,6 +16,7 @@ const TABS = [
   { id: "map", label: "Map" },
   { id: "budget", label: "Budget" },
   { id: "weather", label: "Weather" },
+  { id: "book", label: "Book" },
 ] as const;
 
 type TabId = (typeof TABS)[number]["id"];
@@ -82,6 +84,14 @@ export function TripResult({ result, showSave = true }: { result: GenerateRespon
         {tab === "map" && <MapPanel result={result} />}
         {tab === "budget" && <BudgetView budget={result.budget} travelers={req.travelers} />}
         {tab === "weather" && <WeatherView weather={result.weather} />}
+        {tab === "book" &&
+          (result.bookings ? (
+            <BookingsView bookings={result.bookings} />
+          ) : (
+            <p className="rounded-xl bg-slate-100 p-4 text-sm text-slate-700">
+              Booking options weren&apos;t generated for this plan. Generate a new plan to see them.
+            </p>
+          ))}
       </div>
 
       <p className="text-xs text-slate-500">

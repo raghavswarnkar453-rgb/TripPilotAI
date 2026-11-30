@@ -24,7 +24,9 @@ Browser (Next.js)  --->  FastAPI backend  --->  Geocoding (Nominatim / Open-Mete
 ## Features
 Smart trip form with validation - AI day-wise itinerary (morning/afternoon/evening, durations, costs) - weather
 (live forecast within ~15 days, otherwise last year's dates, clearly labelled) - interactive map with day-coloured pins -
-budget breakdown (total, per traveller, remaining) - save trips and reopen them - responsive for phone and desktop.
+budget breakdown (total, per traveller, remaining) - **booking assistance** (flight / train / bus / cab options with
+estimated time and price from the real distance, three hotel tiers, and one-click links to Google Flights, IRCTC, redBus,
+Booking.com and more with your trip pre-filled; estimates only, nothing is booked in the app) - save trips and reopen them - responsive for phone and desktop.
 
 ## Run locally (Windows)
 Fastest: fill in the env files below, then double-click **`start-demo.bat`**.
@@ -61,7 +63,8 @@ Never commit `.env` files or API keys.
 See `docs/api-documentation.md`. n8n workflows and setup: `docs/n8n.md` (files in `n8n/`).
 
 ## Limits (honest)
-Costs are AI estimates, not booking prices. Free API tiers have rate limits. Public map servers (Overpass) are
+Costs are AI estimates, not booking prices. Booking options are rule-of-thumb estimates with links to the real sites:
+live fares and availability would need paid partner APIs (airline, IRCTC, hotel partners). Free API tiers have rate limits. Public map servers (Overpass) are
 sometimes overloaded, so the app falls back to Wikipedia for nearby places. No bookings or payments in this MVP.
 
 ## Team

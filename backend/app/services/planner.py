@@ -8,7 +8,8 @@ from app.core.config import Settings
 from app.schemas.trip import Attraction, GenerateResponse, ItineraryPlan, TripRequest
 from app.services.budget import compute_budget
 from app.services.cache import TTLCache
-from app.services.errors import NotConfigured
+from app.services.bookings import build_bookings
+from app.services.errors import NotConfigured, PlannerError
 from app.services.llm import configured_providers, generate_plan
 from app.services.geocode import geocode
 from app.services.places import fetch_attractions
@@ -73,7 +74,21 @@ async def generate_trip(req: TripRequest, settings: Settings) -> GenerateRespons
                 {req.destination.lower(), dest.display_name.split(",")[0].strip().lower()},
             )
 
-        weather, (attractions, attractions_status) = await asyncio.gather(_weather(), _places())
+        async def _origin():
+            if not req.origin:
+                return None
+            okey = req.origin.lower()
+            found = _geo_cache.get(okey)
+            if found is not None:
+                return found
+            try:
+                found = await geocode(client, req.origin, settings.nominatim_user_agent)
+            except PlannerError:
+                return None  # transport options are optional; the trip itself must not fail
+            _geo_cache.set(okey, found)
+            return found
+
+        weather, (attractions, attractions_status), origin_info = await asyncio.gather(_weather(), _places(), _origin())
         if weather.status == "ok":
             _weather_cache.set(wkey, weather)
         if attractions_status == "ok":
@@ -110,6 +125,7 @@ async def generate_trip(req: TripRequest, settings: Settings) -> GenerateRespons
         attractions_status=attractions_status,
         itinerary=plan,
         budget=budget,
+        bookings=build_bookings(req, dest, origin_info),
         warnings=warnings,
         model=f"{llm.provider.name}:{llm.provider.model}",
         generated_at=dt.datetime.now(dt.timezone.utc),

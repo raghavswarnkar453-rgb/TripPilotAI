@@ -157,6 +157,49 @@ const budgetSummary = z.object({
   disclaimer: z.string().default("These are estimates, not confirmed booking prices."),
 });
 
+const bookingLink = z.object({ provider: z.string(), label: z.string(), url: z.string() });
+
+const transportOption = z.object({
+  mode: z.enum(["flight", "train", "bus", "car"]),
+  title: z.string(),
+  duration_hours: z.number(),
+  price_unit: z.string(),
+  price_min: z.number(),
+  price_max: z.number(),
+  group_round_trip_min: z.number(),
+  group_round_trip_max: z.number(),
+  fits_budget: z.boolean(),
+  recommended: z.boolean().default(false),
+  why: z.string().default(""),
+  note: z.string().default(""),
+  links: z.array(bookingLink).default([]),
+});
+
+const stayOption = z.object({
+  tier: z.enum(["budget", "midrange", "premium"]),
+  title: z.string(),
+  description: z.string().default(""),
+  nightly_min: z.number(),
+  nightly_max: z.number(),
+  total_min: z.number(),
+  total_max: z.number(),
+  fits_budget: z.boolean(),
+  recommended: z.boolean().default(false),
+  links: z.array(bookingLink).default([]),
+});
+
+const bookingsInfo = z.object({
+  origin: z.string().nullish(),
+  distance_km: z.number().nullish(),
+  road_km_estimate: z.number().nullish(),
+  nights: z.number().default(0),
+  rooms: z.number().default(1),
+  transport: z.array(transportOption).default([]),
+  stays: z.array(stayOption).default([]),
+  notes: z.array(z.string()).default([]),
+  disclaimer: z.string().default("Estimates only - not live fares or availability, and nothing is booked here."),
+});
+
 export const generateResponseSchema = z.object({
   request: tripRequest,
   destination: destination.nullable(),
@@ -165,6 +208,7 @@ export const generateResponseSchema = z.object({
   attractions_status: dataStatus,
   itinerary: itineraryPlan,
   budget: budgetSummary,
+  bookings: bookingsInfo.nullish(),
   warnings: z.array(z.string()).default([]),
   model: z.string(),
   generated_at: z.string(),
@@ -187,4 +231,7 @@ export type GenerateResponse = z.infer<typeof generateResponseSchema>;
 export type DayPlan = z.infer<typeof dayPlan>;
 export type ItineraryItem = z.infer<typeof itineraryItem>;
 export type WeatherDay = z.infer<typeof weatherDay>;
+export type BookingsInfo = z.infer<typeof bookingsInfo>;
+export type TransportOption = z.infer<typeof transportOption>;
+export type StayOption = z.infer<typeof stayOption>;
 export type SavedTripSummary = z.infer<typeof savedTripSummarySchema>;

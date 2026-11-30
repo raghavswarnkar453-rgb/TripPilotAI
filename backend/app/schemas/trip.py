@@ -17,6 +17,8 @@ from pydantic import (
     model_validator,
 )
 
+from app.schemas.bookings import BookingsInfo
+
 MAX_TRIP_DAYS = 14
 _TEXT_RE = re.compile(r"^[\w\s,.'()&\-]+$")
 
@@ -190,6 +192,7 @@ class GenerateResponse(BaseModel):
     attractions_status: DataStatus
     itinerary: ItineraryPlan
     budget: BudgetSummary
+    bookings: BookingsInfo | None = None
     warnings: list[str]
     model: str
     generated_at: dt.datetime

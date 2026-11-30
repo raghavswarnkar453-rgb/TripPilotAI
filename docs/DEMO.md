@@ -19,7 +19,9 @@
    2 travellers, pick Adventure + Food, click *Generate*. While it loads, explain the pipeline: geocode, weather,
    places, AI, validation, budget.
 3. **Walk the tabs (90 s):** Itinerary (morning/afternoon/evening, costs) - Map (day-coloured pins, click a stop list link) -
-   Budget (per-traveller, remaining, "estimates only") - Weather (point out the honest "live forecast" label).
+   Budget (per-traveller, remaining, "estimates only") - Weather (point out the honest "live forecast" label) -
+   **Book** (fill *Travelling from* before generating: flight/train/bus/cab options with estimated time and price,
+   hotel tiers, sort by cheapest/fastest, and the links that open real sites with the trip pre-filled).
 4. **Save and reopen (30 s):** Save trip, open *My trips*, open it again.
 5. **n8n (60 s):** run the curl from `docs/n8n.md`, show the response, then open n8n > Executions and show the run.
 6. **Architecture (30 s):** README diagram. Mention free tiers, RLS, Gemini + Groq fallback.
@@ -42,4 +44,6 @@
 - **Is user data safe?** Row Level Security in Supabase, public anon key only in the browser, secrets in `.env`, trips saved
   with the user's own login token.
 - **What does it cost?** Rs 0: free tiers of Gemini, Groq, Supabase, Open-Meteo, OpenStreetMap, Wikipedia.
+- **Is the booking real?** No: options are estimates from real distance; the links open the real sites (Google Flights, IRCTC,
+  redBus, Booking.com) pre-filled. Live fares/availability need paid partner APIs, which a free project can't use.
 - **Limitations?** Estimates not bookings; free API rate limits; weather beyond ~15 days is last year's data (labelled).
